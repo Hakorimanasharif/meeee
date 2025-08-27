@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner Slider - E-commerce</title>
+    <link rel="stylesheet" href="/public/css/shops.css">
+    <link rel="stylesheet" href="/public/css/products.css">
+    <link rel="stylesheet" href="/public/css/home.css">
+</head>
+<body>
+    <%- include('client/client-header') %>
+
+    <main>
+        <!-- Banner Slider -->
+        <section class="banner-slider">
+            <div class="slider-container">
+                <div class="slider-wrapper">
+                    <div class="slide active">
+                        <div class="slide-content">
+                            <h2>Summer Collection 2024</h2>
+                            <p>Up to 50% off on summer essentials</p>
+                            <a href="/shop" class="btn btn-primary">Shop Now</a>
+                        </div>
+                        <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h2>New Arrivals</h2>
+                            <p>Discover the latest trends in fashion</p>
+                            <a href="/new-arrivals" class="btn btn-primary">Explore</a>
+                        </div>
+                        <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h2>Electronics Sale</h2>
+                            <p>Latest gadgets at amazing prices</p>
+                            <a href="/electronics" class="btn btn-primary">View Deals</a>
+                        </div>
+                        <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    </div>
+                </div>
+                <button class="slider-nav prev">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button class="slider-nav next">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <div class="slider-indicators">
+                    <span class="indicator active"></span>
+                    <span class="indicator"></span>
+                    <span class="indicator"></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('client/client-footer') %>
+
+    <script>
+        // Banner Slider JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.slider-nav.prev');
+            const nextBtn = document.querySelector('.slider-nav.next');
+            let currentSlide = 0;
+            let slideInterval;
+
+            // Function to show slide
+            function showSlide(index) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentSlide = index;
+            }
+
+            // Function to go to next slide
+            function nextSlide() {
+                let nextIndex = (currentSlide + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+
+            // Function to go to previous slide
+            function prevSlide() {
+                let prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prevIndex);
+            }
+
+            // Start auto sliding
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+
+            // Stop auto sliding
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+
+            nextBtn.addEventListener('click', function() {
+                stopSlideShow();
+                nextSlide();
+                startSlideShow();
+            });
+
+            prevBtn.addEventListener('click', function() {
+                stopSlideShow();
+                prevSlide();
+                startSlideShow();
+            });
+
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', function() {
+                    stopSlideShow();
+                    showSlide(index);
+                    startSlideShow();
+                });
+            });
+
+            const slider = document.querySelector('.banner-slider');
+            slider.addEventListener('mouseenter', stopSlideShow);
+            slider.addEventListener('mouseleave', startSlideShow);
+
+            startSlideShow();
+        });
+    </script>
+</body>
+</html>

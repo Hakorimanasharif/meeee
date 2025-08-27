@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetCart Footer</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        /* Footer Styles */
+        .footer {
+            background: linear-gradient(135deg, #1a3a5f, #2c5282);
+            color: white;
+            padding: 60px 5% 30px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #4fc3f7;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: #4fc3f7;
+            border-radius: 2px;
+        }
+        
+        .footer-about {
+            grid-column: 1 / -1;
+            max-width: 400px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .footer-logo-icon {
+            background: linear-gradient(135deg, #4fc3f7, #2c5282);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(79, 195, 247, 0.3);
+        }
+        
+        .footer-about p {
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+        
+        .social-icon:hover {
+            background: #4fc3f7;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(79, 195, 247, 0.4);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: #4fc3f7;
+        }
+        
+        .footer-links i {
+            font-size: 14px;
+            color: #4fc3f7;
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+        
+        .footer-contact i {
+            color: #4fc3f7;
+            font-size: 18px;
+            min-width: 20px;
+        }
+        
+        .footer-newsletter p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+        }
+        
+        .newsletter-input::placeholder {
+            color: #94a3b8;
+        }
+        
+        .newsletter-btn {
+            background: #4fc3f7;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background: #3ba9da;
+            transform: translateY(-2px);
+        }
+        
+        .footer-bottom {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-bottom p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .payment-icon {
+            width: 40px;
+            height: 25px;
+            background: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2c5282;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .footer {
+                padding: 40px 4% 20px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-about {
+                grid-column: 1;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .payment-methods {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-logo {
+                font-size: 24px;
+            }
+            
+            .footer-section h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- About Section -->
+            <div class="footer-section footer-about">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+                    <span>FleetCart</span>
+                </div>
+                <p>Your trusted multi-shop e-commerce platform offering the best products at unbeatable prices. Shop with confidence and experience seamless shopping across multiple stores.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-twitter"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="footer-section footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>Home</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>Shop</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>About Us</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>Contact</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>Blog</a></li>
+                </ul>
+            </div>
+            
+            <!-- Customer Service -->
+            <div class="footer-section footer-links">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>Help Center</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>Returns</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>Shipping Info</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>Track Order</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i>Privacy Policy</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="footer-section footer-contact">
+                <h3>Contact Info</h3>
+                <p>
+                    <i class="bi bi-geo-alt"></i>
+                    <span>123 Commerce Street, Business District, City 10001</span>
+                </p>
+                <p>
+                    <i class="bi bi-telephone"></i>
+                    <span>+1 (555) 123-4567</span>
+                </p>
+                <p>
+                    <i class="bi bi-envelope"></i>
+                    <span>support@fleetcart.com</span>
+                </p>
+                <p>
+                    <i class="bi bi-clock"></i>
+                    <span>Mon-Fri: 9AM-6PM, Sat: 10AM-4PM</span>
+                </p>
+            </div>
+            
+            <!-- Newsletter -->
+            <div class="footer-section footer-newsletter">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest products, exclusive deals, and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 FleetCart. All rights reserved. | Multi-Shop Ecommerce Platform</p>
+                <div class="payment-methods">
+                    <div class="payment-icon">VISA</div>
+                    <div class="payment-icon">MC</div>
+                    <div class="payment-icon">PP</div>
+                    <div class="payment-icon">AMEX</div>
+                    <div class="payment-icon">BTC</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Newsletter form validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const newsletterForm = document.querySelector('.newsletter-form');
+            
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('.newsletter-input');
+                const email = emailInput.value.trim();
+                
+                if (email && isValidEmail(email)) {
+                    // Simulate successful subscription
+                    alert('Thank you for subscribing to our newsletter!');
+                    emailInput.value = '';
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
+            
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+        });
+    </script>
+</body>
+</html>

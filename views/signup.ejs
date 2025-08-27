@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up Form</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .signup-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .Sideimg {
+            background: linear-gradient(rgba(38, 117, 252, 0.7), rgba(106, 17, 203, 0.7)), 
+                        url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .Sideimg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.7) 0%, rgba(38, 117, 252, 0.7) 100%);
+            z-index: 1;
+        }
+        
+        .Sideimg h2, .Sideimg p {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .signupForm {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group-text {
+            background: transparent;
+            border-right: none;
+        }
+        
+        .form-control {
+            border-left: none;
+            padding-left: 5px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #ced4da;
+            transform: translateY(-2px);
+        }
+        
+        .input-group:focus-within {
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+            border-radius: 5px;
+        }
+        
+        .form-check-input:checked {
+            background-color: #6a11cb;
+            border-color: #6a11cb;
+        }
+        
+        .form-check-label {
+            user-select: none;
+            font-size: 0.9rem;
+        }
+        
+        .terms {
+            color: #6a11cb;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .terms:hover {
+            color: #2575fc;
+            text-decoration: underline;
+        }
+        
+        .btn-signup {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 500;
+            margin-top: 15px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-signup:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+        
+        .btn-login {
+            background: white;
+            border: 1px solid #6a11cb;
+            color: #6a11cb;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-login:hover {
+            background-color: #6a11cb;
+            color: white;
+        }
+        
+        /* Password strength indicator */
+        .password-strength {
+            height: 5px;
+            margin-top: 5px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .Sideimg {
+                min-height: 200px;
+            }
+            
+            .signupForm {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="row g-0">
+            <div class="col-md-6">
+                <div class="Sideimg">
+                    <h2 class="display-4">Join Us</h2>
+                    <p class="mt-3">Create an account to access exclusive features</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="signupForm">
+                    <h2 class="form-title">Create Your Account</h2>
+                    
+                    <form action="/signup" method="POST">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" placeholder="First Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                    <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Last Name" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" required>
+                        </div>
+                        
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="Phone Number">
+                        </div>
+                        
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                        </div>
+                        
+                        <div class="password-strength" id="passwordStrength"></div>
+                        <small class="form-text text-muted mb-3" id="passwordHelp">Use 8+ characters with a mix of letters, numbers & symbols</small>
+                        
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required>
+                        </div>
+                        
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="termsAgree" name="termsAgree" required>
+                            <label class="form-check-label" for="termsAgree">
+                                I agree to the <a href="#" class="terms">Terms and Conditions</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-signup" id="signupButton">
+                            <i class="bi bi-person-plus-fill me-2"></i>Create Account
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <p>Already have an account? <a href="/login" class="terms">Log In</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Password strength indicator
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.getElementById('passwordStrength');
+        const passwordHelp = document.getElementById('passwordHelp');
+        
+        passwordInput.addEventListener('input', function() {
+            const password = passwordInput.value;
+            let strength = 0;
+            
+            // Check password strength
+            if (password.length >= 8) strength += 25;
+            if (password.match(/[a-z]+/)) strength += 25;
+            if (password.match(/[A-Z]+/)) strength += 25;
+            if (password.match(/[0-9]+/)) strength += 25;
+            
+            // Update strength bar
+            strengthBar.style.width = strength + '%';
+            
+            // Update colors and text
+            if (strength === 0) {
+                strengthBar.style.backgroundColor = '#dc3545';
+                passwordHelp.textContent = 'Use 8+ characters with a mix of letters, numbers & symbols';
+            } else if (strength < 50) {
+                strengthBar.style.backgroundColor = '#dc3545';
+                passwordHelp.textContent = 'Weak password';
+            } else if (strength < 75) {
+                strengthBar.style.backgroundColor = '#ffc107';
+                passwordHelp.textContent = 'Medium strength password';
+            } else if (strength < 100) {
+                strengthBar.style.backgroundColor = '#28a745';
+                passwordHelp.textContent = 'Strong password';
+            } else {
+                strengthBar.style.backgroundColor = '#28a745';
+                passwordHelp.textContent = 'Very strong password';
+            }
+        });
+        
+        // Form validation
+        document.getElementById('signupButton').addEventListener('click', function() {
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirmPassword');
+            const termsAgree = document.getElementById('termsAgree');
+            
+            let isValid = true;
+            
+            // Check each field
+            if (!firstName.value) {
+                highlightError(firstName);
+                isValid = false;
+            }
+            
+            if (!lastName.value) {
+                highlightError(lastName);
+                isValid = false;
+            }
+            
+            if (!email.value || !email.value.includes('@')) {
+                highlightError(email);
+                isValid = false;
+            }
+            
+            if (!password.value || password.value.length < 8) {
+                highlightError(password);
+                isValid = false;
+            }
+            
+            if (password.value !== confirmPassword.value) {
+                highlightError(confirmPassword);
+                isValid = false;
+            }
+            
+            if (!termsAgree.checked) {
+                highlightError(termsAgree);
+                isValid = false;
+            }
+        });
+        
+        function highlightError(element) {
+            element.classList.add('shake');
+            element.style.borderColor = '#dc3545';
+            
+            setTimeout(() => {
+                element.classList.remove('shake');
+            }, 500);
+        }
+        
+        // Remove error highlight when user starts typing
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('input', function() {
+                this.style.borderColor = '#ced4da';
+            });
+        });
+    </script>
+</body>
+</html>

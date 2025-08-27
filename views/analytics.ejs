@@ -1,0 +1,23 @@
+<%- include('layout', { 
+    title: 'Analytics', 
+    body: `
+        <div class="dashboard-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5>Analytics Dashboard</h5>
+                <div>
+                    <button class="btn btn-outline-primary me-2">Last 7 Days</button>
+                    <button class="btn btn-primary">Last 30 Days</button>
+                </div>
+            </div>
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>
+                Analytics dashboard is under development. This feature will provide comprehensive insights into your business performance, sales trends, and customer behavior.
+            </div>
+            <div class="text-center py-5">
+                <i class="bi bi-bar-chart display-1 text-muted mb-3"></i>
+                <h4 class="text-muted">Coming Soon</h4>
+                <p class="text-muted">Analytics functionality will be available in the next update.</p>
+            </div>
+        </div>
+    `
+}) %>

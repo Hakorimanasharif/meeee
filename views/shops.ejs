@@ -1,0 +1,164 @@
+<%- include('layout', { 
+    title: 'All Shops', 
+    body: `
+        <div class="dashboard-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5>All Shops</h5>
+                <a href="/add-shop" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-2"></i>Add New Shop
+                </a>
+            </div>
+            <% if (shops && shops.length > 0) { %>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Shop Name</th>
+                                <th>Owner</th>
+                                <th>Location</th>
+                                <th>Contact</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% shops.forEach(shop => { %>
+                                <tr>
+                                    <td>
+                                        <strong><%= shop.name %></strong>
+                                        <% if (shop.description) { %>
+                                            <br><small class="text-muted"><%= shop.description %></small>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <%= shop.owner.firstName %> <%= shop.owner.lastName %>
+                                        <br><small class="text-muted"><%= shop.owner.email %></small>
+                                    </td>
+                                    <td>
+                                        <% if (shop.address.city) { %>
+                                            <%= shop.address.city %>, <%= shop.address.state || '' %>
+                                            <% if (shop.address.country) { %>
+                                                <br><small class="text-muted"><%= shop.address.country %></small>
+                                            <% } %>
+                                        <% } else { %>
+                                            <span class="text-muted">Not specified</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (shop.contact.email) { %>
+                                            <i class="bi bi-envelope me-1"></i><%= shop.contact.email %>
+                                            <br>
+                                        <% } %>
+                                        <% if (shop.contact.phone) { %>
+                                            <i class="bi bi-phone me-1"></i><%= shop.contact.phone %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <%= shop.createdAt.toLocaleDateString() %>
+                                        <br><small class="text-muted"><%= shop.createdAt.toLocaleTimeString() %></small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="/edit-shop/<%= shop._id %>" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a href="/delete-shop/<%= shop._id %>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this shop?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5">
+                    <i class="bi bi-shop display-1 text-muted mb-3"></i>
+                    <h4 class="text-muted">No Shops Found</h4>
+                    <p class="text-muted">Get started by adding your first shop.</p>
+                    <a href="/add-shop" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Add Your First Shop
+                    </a>
+                </div>
+            <% } %>
+        </div>
+    `
+
+            <% if (shops && shops.length > 0) { %>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Shop Name</th>
+                                <th>Owner</th>
+                                <th>Location</th>
+                                <th>Contact</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% shops.forEach(shop => { %>
+                                <tr>
+                                    <td>
+                                        <strong><%= shop.name %></strong>
+                                        <% if (shop.description) { %>
+                                            <br><small class="text-muted"><%= shop.description %></small>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <%= shop.owner.firstName %> <%= shop.owner.lastName %>
+                                        <br><small class="text-muted"><%= shop.owner.email %></small>
+                                    </td>
+                                    <td>
+                                        <% if (shop.address.city) { %>
+                                            <%= shop.address.city %>, <%= shop.address.state || '' %>
+                                            <% if (shop.address.country) { %>
+                                                <br><small class="text-muted"><%= shop.address.country %></small>
+                                            <% } %>
+                                        <% } else { %>
+                                            <span class="text-muted">Not specified</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (shop.contact.email) { %>
+                                            <i class="bi bi-envelope me-1"></i><%= shop.contact.email %>
+                                            <br>
+                                        <% } %>
+                                        <% if (shop.contact.phone) { %>
+                                            <i class="bi bi-phone me-1"></i><%= shop.contact.phone %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <%= shop.createdAt.toLocaleDateString() %>
+                                        <br><small class="text-muted"><%= shop.createdAt.toLocaleTimeString() %></small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="/edit-shop/<%= shop._id %>" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a href="/delete-shop/<%= shop._id %>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this shop?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5">
+                    <i class="bi bi-shop display-1 text-muted mb-3"></i>
+                    <h4 class="text-muted">No Shops Found</h4>
+                    <p class="text-muted">Get started by adding your first shop.</p>
+                    <a href="/add-shop" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Add Your First Shop
+                    </a>
+                </div>
+            <% } %>
+        </div>
+    `
+}) %>

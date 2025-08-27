@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+            min-height: 500px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .Sideimg {
+            background: linear-gradient(rgba(38, 117, 252, 0.7), rgba(106, 17, 203, 0.7)), 
+                        url('https://i.pinimg.com/736x/24/ff/cf/24ffcfb1e082b236f6898007351d7f76.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .Sideimg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.7) 0%, rgba(38, 117, 252, 0.7) 100%);
+            z-index: 1;
+        }
+        
+        .Sideimg h2, .Sideimg p {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .loginForm {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group-text {
+            background: transparent;
+            border-right: none;
+        }
+        
+        .form-control {
+            border-left: none;
+            padding-left: 5px;
+        }
+        
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #ced4da;
+        }
+        
+        .input-group:focus-within {
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+            border-radius: 5px;
+        }
+        
+        .form-check-input:checked {
+            background-color: #6a11cb;
+            border-color: #6a11cb;
+        }
+        
+        .form-check-label {
+            user-select: none;
+        }
+        
+        .forgot-password {
+            color: #6a11cb;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .forgot-password:hover {
+            color: #2575fc;
+            text-decoration: underline;
+        }
+        
+        .btn-login {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 30px;
+            font-weight: 500;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+        
+        .btn-signup {
+            background: white;
+            border: 1px solid #6a11cb;
+            color: #6a11cb;
+            padding: 10px;
+            border-radius: 30px;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-signup:hover {
+            background-color: #6a11cb;
+            color: white;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-input {
+            transition: all 0.3s;
+        }
+        
+        .animate-input:focus {
+            transform: scale(1.02);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .Sideimg {
+                min-height: 200px;
+            }
+            
+            .loginForm {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="row g-0">
+            <div class="col-md-6">
+                <div class="Sideimg">
+                    <h2 class="display-4">Welcome Back</h2>
+                    <p class="mt-3">Sign in to continue your journey with us</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="loginForm">
+                    <h2 class="form-title">Login to Your Account</h2>
+                    
+                    <form action="/login" method="POST">
+                        <div class="input-group mb-3 animate-input">
+                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" required>
+                        </div>
+                        
+                        <div class="input-group mb-3 animate-input">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="RememberMe">
+                                <label class="form-check-label" for="RememberMe">Remember Me</label>
+                            </div>
+                        <a href="/forgot-password" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-login" id="loginButton">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                        </button>
+                    </form>
+                    
+                    <a href="/signup" class="btn btn-signup" id="signUpButton">
+                        <i class="bi bi-person-plus-fill me-2"></i>Sign Up
+                    </a>
+                    
+                    <div class="text-center mt-4">
+                        <p class="mb-2">Or login with</p>
+                        <div>
+                            <button type="button" class="btn btn-outline-primary btn-sm me-2">
+                                <i class="bi bi-google"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-dark btn-sm me-2">
+                                <i class="bi bi-github"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-facebook"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Add animation to inputs on focus
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('shadow');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('shadow');
+            });
+        });
+        
+        // Simple validation animation
+        document.getElementById('loginButton').addEventListener('click', function() {
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            
+            if (!email.value) {
+                email.parentElement.classList.add('animate-input');
+                setTimeout(() => {
+                    email.parentElement.classList.remove('animate-input');
+                }, 300);
+            }
+            
+            if (!password.value) {
+                password.parentElement.classList.add('animate-input');
+                setTimeout(() => {
+                    password.parentElement.classList.remove('animate-input');
+                }, 300);
+            }
+        });
+
+        // Social login functionality
+        document.querySelectorAll('.btn-outline-primary, .btn-outline-dark').forEach(button => {
+            button.addEventListener('click', function() {
+                const provider = this.querySelector('i').className;
+                let providerName = '';
+                
+                if (provider.includes('google')) {
+                    providerName = 'Google';
+                } else if (provider.includes('github')) {
+                    providerName = 'GitHub';
+                } else if (provider.includes('facebook')) {
+                    providerName = 'Facebook';
+                }
+                
+                // Show loading state
+                const originalHTML = this.innerHTML;
+                this.innerHTML = '<i class="bi bi-hourglass-split"></i>';
+                this.disabled = true;
+                
+                // Simulate social login process
+                setTimeout(() => {
+                    alert(`${providerName} login integration would be implemented here.\n\nThis would typically redirect to ${providerName}'s authentication service.`);
+                    this.innerHTML = originalHTML;
+                    this.disabled = false;
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

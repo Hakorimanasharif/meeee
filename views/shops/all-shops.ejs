@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Shops - E-commerce Admin</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --light-bg: #f8f9fa;
+            --dark-bg: #212529;
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --sidebar-width: 250px;
+            --sidebar-collapsed-width: 80px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar styling */
+        .sidebar {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding: 20px;
+            width: var(--sidebar-width);
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+            text-align: center;
+        }
+        
+        .sidebar.collapsed .sidebar-header h3,
+        .sidebar.collapsed .sidebar-menu span,
+        .sidebar.collapsed .dropdown-toggle .bi-chevron-down {
+            display: none;
+        }
+        
+        .sidebar.collapsed .sidebar-menu i {
+            margin-right: 0;
+            font-size: 24px;
+        }
+        
+        .sidebar-header {
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .sidebar-header h3 {
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .toggle-sidebar {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar-menu a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+            font-size: 18px;
+            transition: margin 0.3s;
+        }
+
+        /* Dropdown menu styling */
+        .dropdown-toggle {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-toggle .bi-chevron-down {
+            transition: transform 0.3s;
+            font-size: 12px;
+        }
+
+        .dropdown-toggle[aria-expanded="true"] .bi-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            background: rgba(30, 36, 221, 0.95);
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 5px;
+            margin-left: 20px;
+        }
+
+        .dropdown-item {
+            color: #333;
+            padding: 8px 15px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(106, 17, 203, 0.1);
+            color: var(--primary);
+        }
+
+        .dropdown-item i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+        
+        /* Main content area */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .main-content.expanded {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+        
+        /* Top navbar */
+        .top-navbar {
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title h4 {
+            margin: 0;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .search-box {
+            background-color: var(--light-bg);
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 300px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box input {
+            background: transparent;
+            border: none;
+            width: 100%;
+            padding: 5px;
+            outline: none;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Notifications */
+        .notification-badge {
+            position: relative;
+            margin-right: 20px;
+        }
+        
+        .notification-badge .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(to right, #ff6b6b, #ff9e7d);
+        }
+        
+        /* Dashboard cards */
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Page header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .page-title {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Action buttons */
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+        
+        /* Stats cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        /* Filter section */
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Shop cards */
+        .shop-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            background: white;
+            margin-bottom: 20px;
+        }
+        
+        .shop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .shop-card-header {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .shop-card-body {
+            padding: 20px;
+        }
+        
+        .shop-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .shop-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .shop-stat {
+            text-align: center;
+        }
+        
+        .shop-stat-value {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .shop-stat-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        
+        /* Table styling */
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+        
+        .table-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        .table {
+            margin-bottom: 0;
+        }
+        
+        .table th {
+            font-weight: 600;
+            color: #495057;
+            border-top: none;
+            padding: 15px;
+            background-color: #f8f9fa;
+        }
+        
+        .table td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+        
+        .table-hover tbody tr:hover {
+            background-color: rgba(106, 17, 203, 0.05);
+        }
+        
+        /* Status badges */
+        .badge {
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        /* Action buttons */
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-right: 5px;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Pagination */
+        .pagination {
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        .page-link {
+            color: var(--primary);
+            border: none;
+            border-radius: 5px;
+            margin: 0 3px;
+        }
+        
+        .page-item.active .page-link {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+        }
+        
+        /* View toggle */
+        .view-toggle {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 5px;
+            margin-left: 15px;
+        }
+        
+        .view-btn {
+            border: none;
+            background: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .view-btn.active {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Grid view */
+        .grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        /* List view */
+        .list-view {
+            display: none;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: var(--sidebar-collapsed-width);
+                text-align: center;
+            }
+            
+            .sidebar-header h3, .sidebar-menu span,
+            .dropdown-toggle .bi-chevron-down {
+                display: none;
+            }
+            
+            .sidebar-menu i {
+                margin-right: 0;
+                font-size: 24px;
+            }
+            
+            .main-content {
+                margin-left: var(--sidebar-collapsed-width);
+            }
+            
+            .search-box {
+                width: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                padding: 0;
+                overflow: hidden;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .top-navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .user-profile {
+                margin-top: 10px;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .page-header .btn {
+                margin-top: 10px;
+            }
+            
+            .grid-view {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Dashboard</h3>
+            <button class="toggle-sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard"><i class="bi bi-house-door"></i> <span>Dashboard</span></a></li>
+            
+            <!-- Shops Dropdown -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle active" data-bs-toggle="dropdown">
+                    <i class="bi bi-shop"></i> <span>Shops</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/shops" class="dropdown-item active"><i class="bi bi-list"></i> All Shops</a></li>
+                    <li><a href="/shops/add" class="dropdown-item"><i class="bi bi-plus-circle"></i> Add New Shop</a></li>
+                    <li><a href="/shops/manage" class="dropdown-item"><i class="bi bi-pencil"></i> Manage Shops</a></li>
+                    <li><a href="/shops/locations" class="dropdown-item"><i class="bi bi-geo-alt"></i> Shop Locations</a></li>
+                    <li><a href="/shops/reviews" class="dropdown-item"><i class="bi bi-star"></i> Shop Reviews</a></li>
+                </ul>
+            </li>
+            
+            <!-- Categories Dropdown -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-tags"></i> <span>Categories</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/categories" class="dropdown-item"><i class="bi bi-list"></i> Category List</a></li>
+                    <li><a href="/categories/add" class="dropdown-item"><i class="bi bi-plus-circle"></i> Add Category</a></li>
+                    <li><a href="/categories/edit" class="dropdown-item"><i class="bi bi-pencil"></i> Edit Category</a></li>
+                </ul>
+            </li>
+            
+            <!-- Products Dropdown -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-box"></i> <span>Products</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/products" class="dropdown-item"><i class="bi bi-list"></i> Product List</a></li>
+                    <li><a href="/products/add" class="dropdown-item"><i class="bi bi-plus-circle"></i> Add Product</a></li>
+                    <li><a href="/products/edit" class="dropdown-item"><i class="bi bi-pencil"></i> Edit Product</a></li>
+                    <li><a href="/products/inventory" class="dropdown-item"><i class="bi bi-arrow-left-right"></i> Inventory</a></li>
+                    <li><a href="/products/discounts" class="dropdown-item"><i class="bi bi-tag"></i> Discounts</a></li>
+                </ul>
+            </li>
+            
+            <!-- Customers -->
+            <li><a href="/customers"><i class="bi bi-people"></i> <span>Customers</span></a></li>
+            
+            <!-- Orders -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-cart-check"></i> <span>Orders</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/orders" class="dropdown-item"><i class="bi bi-list"></i> All Orders</a></li>
+                    <li><a href="/orders/new" class="dropdown-item"><i class="bi bi-cart-plus"></i> New Orders</a></li>
+                    <li><a href="/orders/shipping" class="dropdown-item"><i class="bi bi-truck"></i> Shipping</a></li>
+                    <li><a href="/orders/returns" class="dropdown-item"><i class="bi bi-arrow-return-left"></i> Returns</a></li>
+                </ul>
+            </li>
+            
+            <!-- Marketing -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-megaphone"></i> <span>Marketing</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/marketing/coupons" class="dropdown-item"><i class="bi bi-receipt"></i> Coupons</a></li>
+                    <li><a href="/marketing/email" class="dropdown-item"><i class="bi bi-envelope"></i> Email Campaigns</a></li>
+                    <li><a href="/marketing/promotions" class="dropdown-item"><i class="bi bi-bullseye"></i> Promotions</a></li>
+                </ul>
+            </li>
+            
+            <!-- Analytics -->
+            <li><a href="/analytics"><i class="bi bi-bar-chart"></i> <span>Analytics</span></a></li>
+            
+            <!-- Reports -->
+            <li><a href="/reports"><i class="bi bi-file-earmark-text"></i> <span>Reports</span></a></li>
+            
+            <!-- Settings -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-gear"></i> <span>Settings</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/settings/payments" class="dropdown-item"><i class="bi bi-credit-card"></i> Payment Methods</a></li>
+                    <li><a href="/settings/shipping" class="dropdown-item"><i class="bi bi-truck"></i> Shipping Settings</a></li>
+                    <li><a href="/settings/regional" class="dropdown-item"><i class="bi bi-globe"></i> Regional Settings</a></li>
+                    <li><a href="/settings/permissions" class="dropdown-item"><i class="bi bi-shield-check"></i> Permissions</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="/logout"><i class="bi bi-box-arrow-right"></i> <span>Logout</span></a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <div class="top-navbar">
+            <div class="page-title">
+                <h4>Shop Management</h4>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search shops...">
+                </div>
+                <div class="notification-badge mx-3">
+                    <i class="bi bi-bell fs-5"></i>
+                    <span class="badge rounded-pill bg-danger">5</span>
+                </div>
+                <!-- Dark Mode Toggle -->
+                <button class="btn btn-outline-secondary me-3" id="darkModeToggle">
+                    <i class="bi bi-moon"></i>
+                </button>
+                <div class="user-profile dropdown">
+                    <a href="#" class="dropdown-toggle text-decoration-none d-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="user-img"><%= user.firstName.charAt(0) + user.lastName.charAt(0) %></div>
+                        <div class="d-none d-md-block">
+                            <h6 class="mb-0"><%= user.firstName %> <%= user.lastName %></h6>
+                            <small class="text-muted">Administrator</small>
+                        </div>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="/settings"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h2 class="page-title">All Shops</h2>
+            <div class="d-flex">
+                <div class="view-toggle">
+                    <button class="view-btn active" id="gridViewBtn">
+                        <i class="bi bi-grid"></i>
+                    </button>
+                    <button class="view-btn" id="listViewBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+                <a href="/add-shop" class="btn btn-primary ms-3">
+                    <i class="bi bi-plus-circle me-2"></i>Add New Shop
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card fade-in">
+                <div class="stat-icon">
+                    <i class="bi bi-shop"></i>
+                </div>
+                <div class="stat-value" id="totalShops"><%= stats.totalShops %></div>
+                <div class="stat-label">Total Shops</div>
+            </div>
+            <div class="stat-card fade-in delay-1">
+                <div class="stat-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div class="stat-value" id="activeShops"><%= stats.activeShops %></div>
+                <div class="stat-label">Active Shops</div>
+            </div>
+            <div class="stat-card fade-in delay-2">
+                <div class="stat-icon">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+                <div class="stat-value" id="inactiveShops"><%= stats.inactiveShops %></div>
+                <div class="stat-label">Inactive Shops</div>
+            </div>
+            <div class="stat-card fade-in delay-3">
+                <div class="stat-icon">
+                    <i class="bi bi-star"></i>
+                </div>
+                <div class="stat-value" id="averageRating"><%= stats.averageRating %></div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h5 class="filter-title">Filter Shops</h5>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="home">Home & Kitchen</option>
+                            <option value="books">Books</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">Sort By</label>
+                        <select class="form-select" id="sortFilter">
+                            <option value="name">Name (A-Z)</option>
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="products">Most Products</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button class="btn btn-outline-secondary w-100" id="applyFilters">
+                        <i class="bi bi-funnel me-2"></i>Apply Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid View -->
+        <div class="grid-view" id="gridView">
+            <!-- Shop cards will be dynamically inserted here -->
+        </div>
+
+        <!-- List View -->
+        <div class="list-view" id="listView">
+            <div class="table-container">
+                <div class="table-header">
+                    <h5 class="mb-0">Shops List</h5>
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn-sm btn-light me-2" id="exportBtn">
+                            <i class="bi bi-download me-1"></i> Export
+                        </button>
+                        <button class="btn btn-sm btn-light" id="printBtn">
+                            <i class="bi bi-printer me-1"></i> Print
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Shop Name</th>
+                                <th>Owner</th>
+                                <th>Products</th>
+                                <th>Orders</th>
+                                <th>Revenue</th>
+                                <th>Rating</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shopTableBody">
+                            <!-- Table rows will be dynamically inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Table Footer -->
+                <div class="d-flex justify-content-between align-items-center p-3">
+                    <div>
+                        <span class="text-muted" id="showingText">Showing 1 to 6 of 6 entries</span>
+                    </div>
+                    <nav>
+                        <ul class="pagination mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#">Previous</a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Use the actual shop data passed from the server
+        const shops = <%- JSON.stringify(shops) %>;
+
+        // Icons for different shop types
+        const shopIcons = ['phone', 'cup-hot', 'bag', 'book', 'controller', 'flower1'];
+        
+        // Gradient colors for shop cards
+        const gradients = [
+            ['#6a11cb', '#2575fc'],
+            ['#20c997', '#12bb93'],
+            ['#fd7e14', '#fdb545'],
+            ['#6f42c1', '#8e6cdf'],
+            ['#e83e8c', '#ea6bab'],
+            ['#20c997', '#12bb93']
+        ];
+
+        // Initialize the page with shop data
+        document.addEventListener('DOMContentLoaded', function() {
+            renderShopCards();
+            renderShopTable();
+            
+            // Toggle between grid and list view
+            const gridViewBtn = document.getElementById('gridViewBtn');
+            const listViewBtn = document.getElementById('listViewBtn');
+            const gridView = document.getElementById('gridView');
+            const listView = document.getElementById('listView');
+            
+            gridViewBtn.addEventListener('click', function() {
+                gridView.style.display = 'grid';
+                listView.style.display = 'none';
+                gridViewBtn.classList.add('active');
+                listViewBtn.classList.remove('active');
+            });
+            
+            listViewBtn.addEventListener('click', function() {
+                gridView.style.display = 'none';
+                listView.style.display = 'block';
+                listViewBtn.classList.add('active');
+                gridViewBtn.classList.remove('active');
+            });
+            
+            // Toggle sidebar
+            const toggleSidebar = document.querySelector('.toggle-sidebar');
+            const sidebar = document.querySelector('.sidebar');
+            const mainContent = document.querySelector('.main-content');
+            
+            toggleSidebar.addEventListener('click', function() {
+                sidebar.classList.toggle('collapsed');
+                mainContent.classList.toggle('expanded');
+            });
+            
+            // Dark mode toggle
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            darkModeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                const isDarkMode = document.body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isDarkMode);
+                
+                // Update icon
+                const icon = darkModeToggle.querySelector('i');
+                if (isDarkMode) {
+                    icon.className = 'bi bi-sun';
+                } else {
+                    icon.className = 'bi bi-moon';
+                }
+            });
+            
+            // Check for saved dark mode preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+                const icon = darkModeToggle.querySelector('i');
+                icon.className = 'bi bi-sun';
+            }
+            
+            // Apply filters
+            document.getElementById('applyFilters').addEventListener('click', function() {
+                applyFilters();
+            });
+            
+            // Export functionality
+            document.getElementById('exportBtn').addEventListener('click', function() {
+                alert('Export functionality would be implemented here.');
+            });
+            
+            // Print functionality
+            document.getElementById('printBtn').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Simulate loading of data
+            setTimeout(function() {
+                const elements = document.querySelectorAll('.fade-in');
+                elements.forEach(el => {
+                    el.style.opacity = '1';
+                });
+            }, 300);
+        });
+
+        // Render shop cards for grid view
+        function renderShopCards() {
+            const gridView = document.getElementById('gridView');
+            gridView.innerHTML = '';
+            
+            shops.forEach((shop, index) => {
+                const shopCard = document.createElement('div');
+                shopCard.className = 'shop-card';
+                
+                shopCard.innerHTML = `
+                    <div class="shop-card-header" style="background: linear-gradient(to right, ${gradients[index % 6][0]}, ${gradients[index % 6][1]});">
+                        <i class="bi bi-${shopIcons[index % 6]}"></i>
+                    </div>
+                    <div class="shop-card-body">
+                        <h6 class="shop-name">${shop.name}</h6>
+                        <p class="text-muted mb-2">${shop.description}</p>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge ${shop.active ? 'bg-success' : 'bg-secondary'}">
+                                ${shop.active ? 'Active' : 'Inactive'}
+                            </span>
+                            <span class="ms-2"><i class="bi bi-star-fill text-warning"></i> ${shop.averageRating}</span>
+                        </div>
+                        <div class="shop-stats">
+                            <div class="shop-stat">
+                                <div class="shop-stat-value">${shop.productCount}</div>
+                                <div class="shop-stat-label">Products</div>
+                            </div>
+                            <div class="shop-stat">
+                                <div class="shop-stat-value">${shop.orderCount}</div>
+                                <div class="shop-stat-label">Orders</div>
+                            </div>
+                            <div class="shop-stat">
+                                <div class="shop-stat-value">$${shop.revenue}</div>
+                                <div class="shop-stat-label">Revenue</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <button class="btn btn-sm btn-outline-primary action-btn">
+                                <i class="bi bi-eye"></i> View
+                            </button>
+                            <a href="/edit-shop/${shop._id}" class="btn btn-sm btn-outline-warning action-btn">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a>
+                            <button class="btn btn-sm btn-outline-danger action-btn" onclick="deleteShop('${shop._id}')">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                gridView.appendChild(shopCard);
+            });
+        }
+
+        // Render shop table for list view
+        function renderShopTable() {
+            const tableBody = document.getElementById('shopTableBody');
+            tableBody.innerHTML = '';
+            
+            shops.forEach((shop, index) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary rounded-circle p-2 me-3">
+                                <i class="bi bi-${shopIcons[index % 6]} text-white"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">${shop.name}</h6>
+                                <small class="text-muted">ID: ${shop._id}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${shop.owner.firstName} ${shop.owner.lastName}</td>
+                    <td>${shop.productCount}</td>
+                    <td>${shop.orderCount}</td>
+                    <td>$${shop.revenue}</td>
+                    <td>${shop.averageRating}</td>
+                    <td><span class="badge ${shop.active ? 'bg-success' : 'bg-secondary'}">${shop.active ? 'Active' : 'Inactive'}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary action-btn">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <a href="/edit-shop/${shop._id}" class="btn btn-sm btn-outline-warning action-btn">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <button class="btn btn-sm btn-outline-danger action-btn" onclick="deleteShop('${shop._id}')">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Apply filters to shops
+        function applyFilters() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const sortFilter = document.getElementById('sortFilter').value;
+            
+            // In a real application, you would make an API call here
+            // For this demo, we'll just show an alert
+            alert(`Filters applied:\nStatus: ${statusFilter || 'All'}\nCategory: ${categoryFilter || 'All'}\nSort By: ${sortFilter}`);
+            
+            // Update the showing text
+            document.getElementById('showingText').textContent = `Showing 1 to ${shops.length} of ${shops.length} entries`;
+        }
+
+        // Delete shop function
+        function deleteShop(shopId) {
+            if (confirm('Are you sure you want to delete this shop?')) {
+                alert(`Shop ${shopId} would be deleted in a real application.`);
+                // In a real application, you would make an API call here
+                // window.location.href = '/delete-shop/' + shopId;
+            }
+        }
+    </script>
+</body>
+</html>

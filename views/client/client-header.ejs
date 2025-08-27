@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetCart - Multi Shop Ecommerce</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        /* Top Bar Styles */
+        .top-bar {
+            background: linear-gradient(to right, #1a3a5f, #2c5282);
+            color: white;
+            padding: 8px 5%;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .welcome-text {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .welcome-text i {
+            color: #4fc3f7;
+        }
+        
+        .top-bar-items {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 4px 8px;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .top-bar-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .top-bar-item i {
+            font-size: 16px;
+        }
+        
+        /* Shop selector dropdown */
+        .shop-selector {
+            position: relative;
+        }
+        
+        .shop-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            width: 280px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            z-index: 1000;
+            display: none;
+            padding: 15px;
+            margin-top: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .shop-selector:hover .shop-dropdown {
+            display: block;
+        }
+        
+        .shop-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        
+        .shop-item:hover {
+            background: #f1f7fd;
+        }
+        
+        .shop-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #4fc3f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .shop-info {
+            flex: 1;
+        }
+        
+        .shop-name {
+            font-weight: 600;
+            color: #2c5282;
+        }
+        
+        .shop-category {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        /* Main Header Styles */
+        .main-header {
+            background: white;
+            padding: 15px 5%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c5282;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, #2c5282, #4fc3f7);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(79, 195, 247, 0.3);
+        }
+        
+        /* Enhanced Search Bar */
+        .search-container {
+            flex: 1;
+            max-width: 700px;
+            margin: 0 25px;
+            position: relative;
+        }
+        
+        .search-bar {
+            display: flex;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus-within {
+            box-shadow: 0 4px 15px rgba(79, 195, 247, 0.3);
+            border-color: #4fc3f7;
+        }
+        
+        .category-dropdown {
+            position: relative;
+            min-width: 180px;
+            border-right: 1px solid #e2e8f0;
+        }
+        
+        .category-toggle {
+            background: white;
+            color: #2c5282;
+            padding: 14px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 500;
+            height: 100%;
+            transition: background 0.3s;
+        }
+        
+        .category-toggle:hover {
+            background: #f8fafc;
+        }
+        
+        .search-input-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: white;
+            transition: background 0.3s;
+        }
+        
+        .search-input:focus {
+            background: #f8fafc;
+        }
+        
+        .search-button {
+            background: #4fc3f7;
+            color: white;
+            border: none;
+            padding: 0 22px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-button:hover {
+            background: #3ba9da;
+        }
+        
+        /* Search suggestions */
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            display: none;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-top: none;
+        }
+        
+        .search-input:focus ~ .search-suggestions {
+            display: block;
+        }
+        
+        .suggestion-title {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .suggestion-item:hover {
+            background: #f1f7fd;
+        }
+        
+        .suggestion-item i {
+            color: #4fc3f7;
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .header-icon {
+            font-size: 22px;
+            color: #64748b;
+            cursor: pointer;
+            position: relative;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .header-icon:hover {
+            color: #2c5282;
+            background: #f1f5f9;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #e74c3c;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(231, 76, 60, 0.5);
+        }
+        
+        /* Navigation Bar */
+        .nav-bar {
+            background: #2c5282;
+            color: white;
+            padding: 0 5%;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .nav-items {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-item {
+            cursor: pointer;
+            font-weight: 500;
+            padding: 16px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-item:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: #4fc3f7;
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+        
+        .nav-item:hover {
+            color: #4fc3f7;
+        }
+        
+        .nav-item:hover:after {
+            width: 100%;
+        }
+        
+        /* Mega dropdown menu */
+        .mega-dropdown {
+            position: relative;
+        }
+        
+        .mega-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            width: 900px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            z-index: 100;
+            display: none;
+            padding: 25px;
+            margin-top: 8px;
+            border: 1px solid #e2e8f0;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .mega-dropdown:hover .mega-content {
+            display: grid;
+        }
+        
+        .mega-column h3 {
+            color: #2c5282;
+            font-size: 16px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4fc3f7;
+        }
+        
+        .mega-column a {
+            display: block;
+            padding: 8px 0;
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .mega-column a:hover {
+            color: #2c5282;
+        }
+        
+        .buy-now-btn {
+            background: linear-gradient(to right, #4fc3f7, #2c5282);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .buy-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Regular dropdown menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            width: 220px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            z-index: 100;
+            display: none;
+            padding: 10px 0;
+            margin-top: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .has-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .dropdown-item {
+            padding: 12px 20px;
+            color: #334155;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+        
+        .dropdown-item i {
+            color: #64748b;
+        }
+        
+        .dropdown-item:hover {
+            background: #f1f7fd;
+            color: #2c5282;
+        }
+        
+        .dropdown-item:hover i {
+            color: #4fc3f7;
+        }
+        
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #2c5282;
+            cursor: pointer;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .nav-items {
+                gap: 20px;
+            }
+            
+            .mega-content {
+                width: 800px;
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .search-container {
+                max-width: 450px;
+            }
+            
+            .category-dropdown {
+                min-width: 160px;
+            }
+            
+            .mega-content {
+                width: 700px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 868px) {
+            .nav-items {
+                gap: 15px;
+                font-size: 14px;
+            }
+            
+            .buy-now-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            
+            .mega-content {
+                width: 600px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px 4%;
+                text-align: center;
+            }
+            
+            .main-header {
+                flex-wrap: wrap;
+                gap: 15px;
+                padding: 15px 4%;
+            }
+            
+            .logo {
+                order: 1;
+            }
+            
+            .search-container {
+                order: 3;
+                width: 100%;
+                max-width: none;
+                margin: 10px 0 0 0;
+            }
+            
+            .header-icons {
+                order: 2;
+            }
+            
+            .nav-bar {
+                padding: 0 4%;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-items {
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                display: none;
+            }
+            
+            .nav-item {
+                padding: 12px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .mega-content {
+                position: static;
+                width: 100%;
+                display: none;
+                box-shadow: none;
+                border: none;
+                padding: 15px;
+            }
+            
+            .mega-dropdown:hover .mega-content {
+                display: block;
+            }
+            
+            .buy-now-btn {
+                margin: 15px 0;
+                align-self: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: -50px;
+            }
+            
+            .nav-active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="welcome-text">
+            <i class="bi bi-star-fill"></i>
+            <span>Welcome to FleetCart store &trade;</span>
+        </div>
+        <div class="top-bar-items">
+            <div class="top-bar-item">
+                <i class="bi bi-telephone"></i>
+                <span>Contact</span>
+            </div>
+            <div class="top-bar-item">
+                <i class="bi bi-translate"></i>
+                <span>English</span>
+                <i class="bi bi-chevron-down"></i>
+            </div>
+            <div class="top-bar-item shop-selector">
+                <i class="bi bi-shop"></i>
+                <span>Select Shop</span>
+                <i class="bi bi-chevron-down"></i>
+                <div class="shop-dropdown">
+                    <div class="shop-item">
+                        <div class="shop-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <div class="shop-info">
+                            <div class="shop-name">Tech Galaxy</div>
+                            <div class="shop-category">Electronics & Gadgets</div>
+                        </div>
+                    </div>
+                    <div class="shop-item">
+                        <div class="shop-icon" style="background: #e74c3c;">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <div class="shop-info">
+                            <div class="shop-name">Fashion Hub</div>
+                            <div class="shop-category">Clothing & Accessories</div>
+                        </div>
+                    </div>
+                    <div class="shop-item">
+                        <div class="shop-icon" style="background: #2ecc71;">
+                            <i class="bi bi-house"></i>
+                        </div>
+                        <div class="shop-info">
+                            <div class="shop-name">Home Essentials</div>
+                            <div class="shop-category">Home & Kitchen</div>
+                        </div>
+                    </div>
+                    <div class="shop-item">
+                        <div class="shop-icon" style="background: #f39c12;">
+                            <i class="bi bi-balloon"></i>
+                        </div>
+                        <div class="shop-info">
+                            <div class="shop-name">Kids World</div>
+                            <div class="shop-category">Toys & Kids Items</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="top-bar-item">
+                <i class="bi bi-currency-dollar"></i>
+                <span>USD</span>
+                <i class="bi bi-chevron-down"></i>
+            </div>
+            <div class="top-bar-item">
+                <i class="bi bi-person"></i>
+                <span>Login / Register</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <div class="main-header">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="bi bi-lightning-charge"></i>
+            </div>
+            <span>FleetCart</span>
+        </a>
+        
+        <div class="search-container">
+            <div class="search-bar">
+                <div class="category-dropdown">
+                    <div class="category-toggle">
+                        <span>All Categories</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-phone"></i>
+                            <span>Smartphones</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-laptop"></i>
+                            <span>Laptops</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-tablet"></i>
+                            <span>Tablets</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-smartwatch"></i>
+                            <span>Smartwatches</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-headphones"></i>
+                            <span>Headphones</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-plugin"></i>
+                            <span>Accessories</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="search-input-container">
+                    <input type="text" class="search-input" placeholder="Search for products, brands and categories...">
+                    <div class="search-suggestions">
+                        <div class="suggestion-title">Popular Suggestions</div>
+                        <div class="suggestion-item">
+                            <i class="bi bi-search"></i>
+                            <span>iPhone 13 Pro Max</span>
+                        </div>
+                        <div class="suggestion-item">
+                            <i class="bi bi-search"></i>
+                            <span>Samsung Galaxy S22</span>
+                        </div>
+                        <div class="suggestion-item">
+                            <i class="bi bi-search"></i>
+                            <span>MacBook Pro M2</span>
+                        </div>
+                        <div class="suggestion-item">
+                            <i class="bi bi-search"></i>
+                            <span>Wireless Earbuds</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="search-button">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-icons">
+            <div class="header-icon">
+                <i class="bi bi-heart"></i>
+            </div>
+            <div class="header-icon">
+                <i class="bi bi-cart3"></i>
+                <div class="cart-count">3</div>
+            </div>
+            <div class="header-icon">
+                <i class="bi bi-person"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <div class="nav-container">
+            <ul class="nav-items" id="navItems">
+                <li class="nav-item mega-dropdown">
+                    <span>Electronics</span>
+                    <div class="mega-content">
+                        <div class="mega-column">
+                            <h3>Mobile & Accessories</h3>
+                            <a href="#">Smartphones</a>
+                            <a href="#">Mobile Cases</a>
+                            <a href="#">Screen Protectors</a>
+                            <a href="#">Power Banks</a>
+                            <a href="#">Cables & Chargers</a>
+                        </div>
+                        <div class="mega-column">
+                            <h3>Computers</h3>
+                            <a href="#">Laptops</a>
+                            <a href="#">Desktops</a>
+                            <a href="#">Monitors</a>
+                            <a href="#">Keyboards & Mice</a>
+                            <a href="#">Printers</a>
+                        </div>
+                        <div class="mega-column">
+                            <h3>TV & Audio</h3>
+                            <a href="#">Televisions</a>
+                            <a href="#">Home Theater</a>
+                            <a href="#">Headphones</a>
+                            <a href="#">Speakers</a>
+                            <a href="#">Soundbars</a>
+                        </div>
+                        <div class="mega-column">
+                            <h3>Wearables</h3>
+                            <a href="#">Smartwatches</a>
+                            <a href="#">Fitness Trackers</a>
+                            <a href="#">VR Headsets</a>
+                            <a href="#">Smart Glasses</a>
+                            <a href="#">Action Cameras</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <span>Fashion</span>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-tshirt"></i>
+                            <span>Men's Clothing</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-vector-pen"></i>
+                            <span>Women's Clothing</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-watch"></i>
+                            <span>Watches</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-gem"></i>
+                            <span>Jewelry</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-bag"></i>
+                            <span>Bags & Luggage</span>
+                        </a>
+                    </div>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <span>Home & Kitchen</span>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-house"></i>
+                            <span>Furniture</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-lamp"></i>
+                            <span>Lighting</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-cup-straw"></i>
+                            <span>Kitchenware</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-flower1"></i>
+                            <span>Home Decor</span>
+                        </a>
+                    </div>
+                </li>
+                <li class="nav-item">Deals</li>
+                <li class="nav-item">New Arrivals</li>
+                <li class="nav-item">Best Sellers</li>
+                <li class="nav-item">Blog</li>
+                <li class="nav-item">Contact</li>
+            </ul>
+            <button class="buy-now-btn">Buy Now!</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+
+  
+   
+    <script>
+        // JavaScript for mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navItems = document.getElementById('navItems');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navItems.classList.toggle('nav-active');
+                
+                if (navItems.classList.contains('nav-active')) {
+                    mobileMenuBtn.innerHTML = '<i class="bi bi-x-lg"></i>';
+                } else {
+                    mobileMenuBtn.innerHTML = '<i class="bi bi-list"></i>';
+                }
+            });
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(event) {
+                const dropdowns = document.querySelectorAll('.dropdown-menu, .mega-content, .shop-dropdown');
+                dropdowns.forEach(function(dropdown) {
+                    if (!dropdown.parentElement.contains(event.target)) {
+                        dropdown.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Keep search suggestions visible when interacting with them
+            const searchInput = document.querySelector('.search-input');
+            const searchSuggestions = document.querySelector('.search-suggestions');
+            
+            searchSuggestions.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>

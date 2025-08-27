@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetCart - Premium Banner Slider</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 15px;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+        
+        /* Banner Slider */
+        .banner-slider {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            height: 450px;
+        }
+        
+        .banner-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+        }
+        
+        .banner-slide.active {
+            opacity: 1;
+        }
+        
+        .banner-content {
+            max-width: 600px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .banner-subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #4fc3f7;
+            text-shadow: none;
+        }
+        
+        .banner-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .banner-description {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+        
+        .banner-price {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .price-old {
+            font-size: 22px;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        
+        .price-new {
+            font-size: 36px;
+            font-weight: 700;
+            color: #4fc3f7;
+        }
+        
+        .price-off {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .banner-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-primary {
+            background: #4fc3f7;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(79, 195, 247, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary:hover {
+            background: #3ba9da;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 195, 247, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        /* Slider Controls */
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+        
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        
+        .arrow {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .arrow:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        /* Countdown Timer */
+        .countdown {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: inline-flex;
+            gap: 15px;
+        }
+        
+        .countdown-item {
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4fc3f7;
+        }
+        
+        .countdown-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .banner-slider {
+                height: 400px;
+            }
+            
+            .banner-title {
+                font-size: 36px;
+            }
+            
+            .banner-description {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .banner-slider {
+                height: 350px;
+                border-radius: 12px;
+            }
+            
+            .banner-slide {
+                padding: 0 30px;
+            }
+            
+            .banner-title {
+                font-size: 28px;
+            }
+            
+            .price-new {
+                font-size: 28px;
+            }
+            
+            .banner-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-primary, .btn-secondary {
+                padding: 12px 20px;
+                justify-content: center;
+            }
+            
+            .countdown {
+                padding: 10px 15px;
+                gap: 10px;
+            }
+            
+            .countdown-number {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .banner-slider {
+                height: 300px;
+            }
+            
+            .banner-subtitle {
+                font-size: 14px;
+            }
+            
+            .banner-title {
+                font-size: 24px;
+            }
+            
+            .banner-description {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+            
+            .banner-price {
+                margin-bottom: 20px;
+            }
+            
+            .arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Banner Slider -->
+        <div class="banner-slider">
+            <!-- Slide 1 -->
+            <div class="banner-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1543512214-318c7553f230?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');">
+                <div class="banner-content">
+                    <div class="banner-subtitle">Premium Sound Experience</div>
+                    <h2 class="banner-title">XIAOMI Premium Speaker</h2>
+                    <p class="banner-description">Experience crystal clear audio with our latest speaker technology. Perfect for home entertainment and parties.</p>
+                    
+                    <div class="countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-number">02</div>
+                            <div class="countdown-label">Days</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number">12</div>
+                            <div class="countdown-label">Hours</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number">45</div>
+                            <div class="countdown-label">Mins</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number">30</div>
+                            <div class="countdown-label">Secs</div>
+                        </div>
+                    </div>
+                    
+                    <div class="banner-price">
+                        <span class="price-old">$129.99</span>
+                        <span class="price-new">$79.99</span>
+                        <span class="price-off">40% OFF</span>
+                    </div>
+                    
+                    <div class="banner-buttons">
+                        <button class="btn-primary">
+                            <i class="bi bi-cart3"></i>
+                            Shop Now
+                        </button>
+                        <button class="btn-secondary">
+                            <i class="bi bi-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="banner-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');">
+                <div class="banner-content">
+                    <div class="banner-subtitle">Latest Technology</div>
+                    <h2 class="banner-title">iPhone 13 Pro Max</h2>
+                    <p class="banner-description">The most powerful iPhone ever with 5G speed, Pro camera system, and incredible battery life.</p>
+                    
+                    <div class="banner-price">
+                        <span class="price-old">$1299.99</span>
+                        <span class="price-new">$999.99</span>
+                        <span class="price-off">25% OFF</span>
+                    </div>
+                    
+                    <div class="banner-buttons">
+                        <button class="btn-primary">
+                            <i class="bi bi-cart3"></i>
+                            Buy Now
+                        </button>
+                        <button class="btn-secondary">
+                            <i class="bi bi-arrow-left-right"></i>
+                            Compare
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="banner-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');">
+                <div class="banner-content">
+                    <div class="banner-subtitle">Professional Performance</div>
+                    <h2 class="banner-title">MacBook Pro M2</h2>
+                    <p class="banner-description">Supercharged for professionals with the M2 Pro chip. The ultimate laptop for creative work.</p>
+                    
+                    <div class="banner-price">
+                        <span class="price-old">$2499.99</span>
+                        <span class="price-new">$1999.99</span>
+                        <span class="price-off">20% OFF</span>
+                    </div>
+                    
+                    <div class="banner-buttons">
+                        <button class="btn-primary">
+                            <i class="bi bi-cart3"></i>
+                            Order Now
+                        </button>
+                        <button class="btn-secondary">
+                            <i class="bi bi-play-circle"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="banner-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');">
+                <div class="banner-content">
+                    <div class="banner-subtitle">Wireless Freedom</div>
+                    <h2 class="banner-title">Premium Headphones</h2>
+                    <p class="banner-description">Immerse yourself in music with our noise-cancelling wireless headphones with 30-hour battery life.</p>
+                    
+                    <div class="banner-price">
+                        <span class="price-old">$199.99</span>
+                        <span class="price-new">$129.99</span>
+                        <span class="price-off">35% OFF</span>
+                    </div>
+                    
+                    <div class="banner-buttons">
+                        <button class="btn-primary">
+                            <i class="bi bi-cart3"></i>
+                            Shop Now
+                        </button>
+                        <button class="btn-secondary">
+                            <i class="bi bi-music-note-beamed"></i>
+                            Listen Sample
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slider Controls -->
+            <div class="slider-controls">
+                <div class="slider-dot active" data-slide="0"></div>
+                <div class="slider-dot" data-slide="1"></div>
+                <div class="slider-dot" data-slide="2"></div>
+                <div class="slider-dot" data-slide="3"></div>
+            </div>
+            
+            <div class="slider-arrows">
+                <div class="arrow prev">
+                    <i class="bi bi-chevron-left"></i>
+                </div>
+                <div class="arrow next">
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.banner-slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            const prevArrow = document.querySelector('.arrow.prev');
+            const nextArrow = document.querySelector('.arrow.next');
+            let currentSlide = 0;
+            let slideInterval;
+            
+            // Function to show a specific slide
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                currentSlide = (n + slides.length) % slides.length;
+                
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+            
+            // Next slide function
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+            
+            // Start auto sliding
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+            
+            // Stop auto sliding
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+            
+            // Event listeners for controls
+            prevArrow.addEventListener('click', function() {
+                stopSlideShow();
+                showSlide(currentSlide - 1);
+                startSlideShow();
+            });
+            
+            nextArrow.addEventListener('click', function() {
+                stopSlideShow();
+                nextSlide();
+                startSlideShow();
+            });
+            
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    stopSlideShow();
+                    const slideIndex = parseInt(this.getAttribute('data-slide'));
+                    showSlide(slideIndex);
+                    startSlideShow();
+                });
+            });
+            
+            // Pause slideshow when hovering over slider
+            const slider = document.querySelector('.banner-slider');
+            slider.addEventListener('mouseenter', stopSlideShow);
+            slider.addEventListener('mouseleave', startSlideShow);
+            
+            // Initialize the slideshow
+            startSlideShow();
+            
+            // Countdown timer (just for visual effect)
+            function updateCountdown() {
+                const countdownNumbers = document.querySelectorAll('.countdown-number');
+                if (countdownNumbers.length > 0) {
+                    // This is just a visual effect, not a real countdown
+                    const seconds = parseInt(countdownNumbers[3].textContent);
+                    if (seconds > 0) {
+                        countdownNumbers[3].textContent = (seconds - 1).toString().padStart(2, '0');
+                    } else {
+                        countdownNumbers[3].textContent = '59';
+                        const minutes = parseInt(countdownNumbers[2].textContent);
+                        if (minutes > 0) {
+                            countdownNumbers[2].textContent = (minutes - 1).toString().padStart(2, '0');
+                        } else {
+                            countdownNumbers[2].textContent = '59';
+                        }
+                    }
+                }
+            }
+            
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>

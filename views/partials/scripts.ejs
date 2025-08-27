@@ -1,0 +1,21 @@
+<script>
+    // Simple animation for page elements
+    document.addEventListener('DOMContentLoaded', function() {
+        // Simulate loading of data
+        setTimeout(function() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                el.style.opacity = '1';
+            });
+        }, 300);
+        
+        // Add active class to menu items on click
+        const menuItems = document.querySelectorAll('.sidebar-menu a');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    });
+</script>

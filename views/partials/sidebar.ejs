@@ -1,0 +1,270 @@
+<!-- Sidebar -->
+ <style>
+     :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --light-bg: #f8f9fa;
+            --dark-bg: #212529;
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --sidebar-width: 250px;
+            --sidebar-collapsed-width: 80px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar styling */
+        .sidebar {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding: 20px;
+            width: var(--sidebar-width);
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+            text-align: center;
+        }
+        
+        .sidebar.collapsed .sidebar-header h3,
+        .sidebar.collapsed .sidebar-menu span,
+        .sidebar.collapsed .dropdown-toggle .bi-chevron-down {
+            display: none;
+        }
+        
+        .sidebar.collapsed .sidebar-menu i {
+            margin-right: 0;
+            font-size: 24px;
+        }
+        
+        .sidebar-header {
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .sidebar-header h3 {
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .toggle-sidebar {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar-menu a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+            font-size: 18px;
+            transition: margin 0.3s;
+        }
+
+        /* Dropdown menu styling */
+        .dropdown-toggle {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-toggle .bi-chevron-down {
+            transition: transform 0.3s;
+            font-size: 12px;
+        }
+
+        .dropdown-toggle[aria-expanded="true"] .bi-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            background: #0b5cad; /* Light gray background */
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 5px;
+            margin-left: 20px;
+        }
+
+        .dropdown-item {
+            color: #007bff; /* Blue text color */
+            padding: 8px 15px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(0, 123, 255, 0.1); /* Light blue background on hover */
+            color: #0056b3; /* Darker blue on hover */
+        }
+
+        .dropdown-item i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+ </style>
+ <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Dashboard</h3>
+            <button class="toggle-sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard" class="active"><i class="bi bi-house-door"></i> <span>Dashboard</span></a></li>
+            
+            <!-- Shops Dropdown -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-shop"></i> <span>Shops</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/shops" class="dropdown-item"><i class="bi bi-list"></i> All Shops</a></li>
+                    <li><a href="/add-shop" class="dropdown-item"><i class="bi bi-plus-circle"></i> Add New Shop</a></li>
+                </ul>
+            </li>
+            
+            <!-- Categories Dropdown -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-tags"></i> <span>Categories</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/category-list" class="dropdown-item"><i class="bi bi-list"></i> Category List</a></li>
+                    <li><a href="/add-category" class="dropdown-item"><i class="bi bi-plus-circle"></i> Add Category</a></li>
+                </ul>
+            </li>
+            
+            <!-- Products Dropdown -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-box"></i> <span>Products</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/products/create-product" class="dropdown-item"><i class="bi bi-plus-circle"></i> Create Product</a></li>
+                    <li><a href="/products" class="dropdown-item"><i class="bi bi-box"></i> View All Products</a></li>
+                    <li><a href="/products/brands" class="dropdown-item"><i class="bi bi-tag"></i> Brands</a></li>
+                </ul>
+            </li>
+            
+            <!-- Customers -->
+            <li><a href="/customers"><i class="bi bi-people"></i> <span>Customers</span></a></li>
+            
+            <!-- Orders -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-cart-check"></i> <span>Orders</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/orders-list" class="dropdown-item"><i class="bi bi-list"></i> All Orders</a></li>
+                    <li><a href="/orders" class="dropdown-item"><i class="bi bi-cart-check"></i> Orders</a></li>
+                </ul>
+            </li>
+            
+            <!-- Sales Dropdown -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-cash"></i> <span>Sales</span>
+                    <i class="bi bi-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="/orders" class="dropdown-item"><i class="bi bi-cart-check"></i> Orders</a></li>
+                    <li><a href="/transactions" class="dropdown-item"><i class="bi bi-currency-exchange"></i> Transactions</a></li>
+                    <li><a href="/flash-sales" class="dropdown-item"><i class="bi bi-lightning"></i> Flash Sales</a></li>
+                    <li><a href="/coupons" class="dropdown-item"><i class="bi bi-percent"></i> Coupons</a></li>
+                </ul>
+            </li>
+            
+            <!-- Analytics -->
+            <li><a href="/analytics"><i class="bi bi-bar-chart"></i> <span>Analytics</span></a></li>
+            
+            <!-- Settings -->
+            <li><a href="/settings"><i class="bi bi-gear"></i> <span>Settings</span></a></li>
+            
+            <!-- Logout -->
+            <li><a href="/logout"><i class="bi bi-box-arrow-right"></i> <span>Logout</span></a></li>
+        </ul>
+    </div>
+<!-- Dark Mode Toggle -->
+<button class="dark-mode-toggle">
+    <i class="bi bi-moon"></i>
+</button>
+
+<script>
+    // Toggle sidebar
+    const toggleSidebar = document.querySelector('.toggle-sidebar');
+    const sidebar = document.querySelector('.sidebar');
+    const mainContent = document.querySelector('.main-content');
+
+    if (toggleSidebar && sidebar && mainContent) {
+        toggleSidebar.addEventListener('click', function() {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+    }
+
+    // Dark mode toggle
+    const darkModeToggle = document.querySelector('.dark-mode-toggle');
+    if (darkModeToggle) {
+        const darkModeIcon = darkModeToggle.querySelector('i');
+        darkModeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                darkModeIcon.classList.remove('bi-moon');
+                darkModeIcon.classList.add('bi-sun');
+            } else {
+                darkModeIcon.classList.remove('bi-sun');
+                darkModeIcon.classList.add('bi-moon');
+            }
+        });
+    }
+</script>
